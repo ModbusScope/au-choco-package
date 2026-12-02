@@ -1,6 +1,7 @@
 import-module Chocolatey-AU
 . $PSScriptRoot\..\_scripts\all.ps1
 
+$releasesUrl = 'https://modbusscope.com/downloads/'
 $GitHubRepositoryUrl = 'https://github.com/ModbusScope/ModbusScope'
 
 function global:au_SearchReplace {
@@ -19,7 +20,10 @@ function global:au_SearchReplace {
 
 function global:au_BeforeUpdate { Get-RemoteFiles -Purge -NoSuffix }
 function global:au_GetLatest {
-    $url = Get-GitHubReleaseUrl $GitHubRepositoryUrl
+    $page = Invoke-WebRequest -Uri $releasesUrl -UseBasicParsing
+    $url = $page.Links | Where-Object href -match 'ModbusScope_setup\.exe$' | Select-Object -First 1 -ExpandProperty href
+    if (!$url) { throw "Installer link not found on $releasesUrl" }
+    if ($url -notmatch '^https?://') { $url = 'https://modbusscope.com' + $url }
     $version = $url -split '/' | select -Last 1 -Skip 1
 
     return @{
