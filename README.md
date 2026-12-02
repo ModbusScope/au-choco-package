@@ -15,6 +15,8 @@ Run from within the directory of the package to update that package
 
 ### Automatic
 
+The update script checks https://modbusscope.com/downloads/ for the latest version and downloads the installer from there.
+
 * Run `update.ps1`
 * Push package to repository
   * `choco push modbusscope.x.x.x.nupkg --source https://push.chocolatey.org/`
@@ -26,7 +28,7 @@ Set `$au_Force = $true` prior to script call to update the package even if no ne
 ### Manual
 
 * Generate checksum
-  * `checksum -t sh256 ModbusScope_Setup.exe`
+  * `checksum -t sha256 ModbusScope_setup.exe`
 * Generate package
   * `choco pack`
 * Install local `nupkg` file
