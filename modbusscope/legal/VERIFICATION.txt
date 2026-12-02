@@ -7,7 +7,7 @@ Package can be verified like this:
 
 1. Go to
 
-   url: https://github.com/ModbusScope/ModbusScope/releases/download/4.2.0/ModbusScope_setup.exe
+   url: https://dl.modbusscope.com/releases/v5.0.2/ModbusScope_setup.exe
 
    to download the installer.
 
@@ -17,7 +17,7 @@ Package can be verified like this:
 
    - checksum -t sha256 -f ModbusScope_setup.exe
    
-   checksum: 3D85B3B3CC302725B9B70A679F570DE9531D9DC178E17CB1E3629604647796BB
+   checksum: 7DD7C7AFFE91EE01D1C9694A5B157FCFF0A0328CA0846775C335718BC2468F5C
 
 
 File 'LICENSE.md' is obtained from:
